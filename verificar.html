@@ -1,0 +1,44 @@
+<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Verificar documento · CEL</title>
+<style>
+:root{--navy:#14284b;--gold:#e3a823;--bg:#f5f6f8;--bd:#dfe3ea;--ok:#0f5c38;--okb:#e7f4ec;--mau:#a51c2d;--maub:#fbe9eb;--av:#7a5a00;--avb:#fdf4dc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1d2533}
+.w{max-width:560px;margin:0 auto;padding:14px 16px 28px}
+.hd{background:linear-gradient(135deg,#0f2142,#1a3566);border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center;border-bottom:3px solid var(--gold);color:#fff}
+.hd img{width:54px;height:54px;border-radius:10px;object-fit:cover}.hd b{display:block;font-size:16px}.hd span{color:var(--gold);font-size:13.5px}
+.card{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:16px;margin-top:14px}
+h1{font-size:18px;margin:0 0 4px;color:var(--navy)}.info{color:#5a6577;font-size:14px}
+.row{display:flex;gap:8px;margin-top:12px}input{flex:1;min-width:0;font:600 17px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;padding:12px;border:1px solid #c8cfdb;border-radius:10px}
+button{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:0 16px;font:600 15px system-ui}
+.res{border-radius:14px;padding:16px;margin-top:14px;border:1px solid}
+.res.ok{background:var(--okb);border-color:#b9dcc6}.res.mau{background:var(--maub);border-color:#efc3c9}.res.av{background:var(--avb);border-color:#ecd9a2}
+.res h2{margin:0 0 10px;font-size:17px;display:flex;gap:8px;align-items:center}.ok h2{color:var(--ok)}.mau h2{color:var(--mau)}.av h2{color:var(--av)}
+.ic{width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-size:15px;flex:none}.ok .ic{background:var(--ok)}.mau .ic{background:var(--mau)}.av .ic{background:var(--av)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:14.5px}dt{color:#5a6577}dd{margin:0;font-weight:600}
+.pe{margin-top:16px;font-size:12.5px;color:#6b7586;text-align:center}.tag{display:inline-block;background:#eef1f6;border-radius:6px;padding:1px 7px;font-size:12px;color:#44506a;margin-left:6px;font-weight:600}
+.res .info{color:inherit}.oc{display:none}
+</style></head><body><div class="w">
+<div class="hd"><img src="icons/emblema.jpg" alt=""><div><b>Centro Educativo Líder – Visão do Futuro</b><span>Verificação de documentos</span></div></div>
+<form class="card" id="f"><h1>Verificar um documento do CEL</h1><div class="info">Escreva o código impresso no documento ou leia o QR code com a câmara do telemóvel.</div>
+<div class="row"><input id="c" aria-label="Código de verificação" placeholder="DSP-AB12-CD34" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>Verificar</button></div></form>
+<div id="r" aria-live="polite"></div>
+<div class="pe">Esta página mostra só o necessário para confirmar o documento.<br>Não mostra dados pessoais. · Portal CEL · Bissau</div></div>
+<script>
+const CFG={sb:'https://ebwjnennfmwnhwdfxbuy.supabase.co',anon:'sb_publishable_oLn3lkMEwu4sEOUTjRCLQA_4evc_ezB'};
+const $=i=>document.getElementById(i),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const dm=t=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(t||'');return m?(+m[3])+' de '+MES[+m[2]-1]+' de '+m[1]:''};
+function linhas(o,est){return '<dl><dt>Documento</dt><dd>'+esc(o.doc)+'</dd><dt>Assunto</dt><dd>'+esc(o.assunto)+'</dd><dt>Data</dt><dd>'+esc(dm(o.data))+'</dd><dt>Estado</dt><dd>'+esc(est)+'</dd>'+(o.pessoa?'<dt>Pessoa</dt><dd>'+esc(o.pessoa)+(o.cargo?' · '+esc(o.cargo):'')+'</dd>':'')+(o.emissor?'<dt>Emitido por</dt><dd>'+esc(o.emissor)+'</dd>':'')+'</dl>'}
+function mostra(o){const r=$('r');
+  if(!o||!o.ok){r.innerHTML='<div class="res mau"><h2><span class="ic">✕</span>Código não encontrado</h2><div class="info">Confirme as letras e os números. Se o código estiver certo, este documento não foi emitido pelo Portal do CEL ou foi alterado.<br><br>Em caso de dúvida, contacte a escola: <b>cel.vf.gb@gmail.com</b></div></div>';return}
+  const E={vigor:['ok','Documento autêntico','Em vigor'+(o.ate?' até '+dm(o.ate):'')],valido:['ok','Documento autêntico','Válido'],cumprido:['ok','Documento autêntico','Válido'],
+    terminado:['av','Documento autêntico, mas já não está em vigor','Terminado'+((o.quando||o.ate)?' em '+dm(o.quando||o.ate):'')],revogado:['av','Documento autêntico, mas já não está em vigor','Revogado'+(o.quando?' em '+dm(o.quando):'')],
+    cessado:['av','Documento autêntico, mas já não está em vigor','Cessado'+(o.quando?' em '+dm(o.quando):'')],pendente:['av','Documento autêntico, mas ainda não produz efeitos','À espera da autorização da Entidade Proprietária'],
+    devolvido:['av','Documento sem efeitos','Devolvido pela Entidade Proprietária']}[o.estado]||['av','Documento autêntico',o.estado||''];
+  r.innerHTML='<div class="res '+E[0]+'"><h2><span class="ic">'+(E[0]==='ok'?'✓':'!')+'</span>'+esc(E[1])+'</h2>'+linhas(o,E[2])+'</div>'}
+async function verifica(cod){const q=String(cod||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(q.length!==8&&q.length!==11){mostra(null);return}
+  $('r').innerHTML='<div class="card info">A verificar…</div>';
+  try{const r=await fetch(CFG.sb+'/rest/v1/rpc/portal_verifica',{method:'POST',headers:{apikey:CFG.anon,'Content-Type':'application/json'},body:JSON.stringify({p_cod:q})});if(!r.ok)throw new Error(r.status);mostra(await r.json())}
+  catch(e){$('r').innerHTML='<div class="res av"><h2><span class="ic">!</span>Não foi possível verificar agora</h2><div class="info">Confirme a ligação à internet e tente outra vez.</div></div>'}}
+$('f').onsubmit=e=>{e.preventDefault();const v=$('c').value;try{history.replaceState(null,'','?c='+encodeURIComponent(v.trim().toUpperCase()))}catch(x){}verifica(v)};
+{const c=new URLSearchParams(location.search).get('c');if(c){$('c').value=c.toUpperCase();verifica(c)}}
+</script></body></html>
