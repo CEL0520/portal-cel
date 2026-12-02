@@ -77,6 +77,10 @@ footer .lema{display:block;margin-bottom:6px}
 footer a{color:#fff}
 .lado{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 .hide{display:none!important}
+.datas{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0 0 18px}
+.datas>div{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--bd);border-left:5px solid var(--gold);border-radius:14px;padding:12px 14px}
+.datas b{font-size:19px;color:var(--navy);white-space:nowrap}.datas small{color:var(--mut)}
+.conv .m.e.a{background:#fffaf0;border-color:#efd9a6}
 section,#priv{scroll-margin-top:76px}
 .hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
 .msg{margin-left:8px;font-size:15px}.msg.ok{color:var(--green);font-weight:700}.msg.er{color:var(--red)}
@@ -92,7 +96,7 @@ section,#priv{scroll-margin-top:76px}
 </style>
 </head>
 <body>
-<div class="amostra">Página em preparação · endereço provisório · algumas datas e textos ainda serão confirmados pela Direção</div>
+<div class="amostra">Página em preparação · endereço provisório</div>
 <header><div class="w hd">
   <img src="../icons/emblema.jpg" alt="Emblema do CEL">
   <div><b>Centro Educativo Líder</b><span>Visão do Futuro · Bissau</span></div>
@@ -130,18 +134,19 @@ section,#priv{scroll-margin-top:76px}
   <h2>Os nossos planos</h2><p class="sub">Todos os alunos estão num dos dois planos. Escolha o que melhor serve a sua família.</p>
   <div class="planos">
     <div class="plano i"><h3>PICEL</h3><div class="n">Plano Integral CEL</div><ul><li>Livros, cartão escolar e provas incluídos</li><li>Desconto para famílias com mais de um educando</li><li>Condições promocionais em cada trimestre</li><li>Pagamento por trimestre</li></ul></div>
-    <div class="plano"><h3>PECEL</h3><div class="n">Plano Essencial CEL</div><ul><li>Mensalidade mais acessível</li><li>Livros, cartão escolar e provas pagos à parte</li><li>Pagamento por trimestre</li></ul></div>
+    <div class="plano"><h3>PECEL</h3><div class="n">Plano Essencial CEL</div><ul><li>Mensalidade mais acessível</li><li>Livros, cartão escolar (uma só vez) e provas pagos à parte</li><li>Pagamento por trimestre</li></ul></div>
   </div>
   <div class="nota">💬 <span><b>Valores e condições:</b> contacte a Secretaria do CEL.</span> <a class="btn wa" href="#fale" style="padding:8px 14px;font-size:15px">Fale connosco</a></div>
 </div></section>
 
 <section id="matricula" style="background:#fff"><div class="w">
-  <h2>Como se faz a matrícula</h2><p class="sub">Em quatro passos. A lista de documentos e as datas são provisórias e serão confirmadas pela Direção.</p>
+  <h2>Como se faz a matrícula</h2><p class="sub">Em quatro passos.</p>
+  <div class="datas"><div><b>18/05/2027</b><span>Renovação das matrículas<br><small>alunos que já estudam no CEL</small></span></div><div><b>05/07/2027</b><span>Início das matrículas para 2027/2028<br><small>alunos novos · até 17 de setembro</small></span></div><div><b>8h30–14h00</b><span>Atendimento na Secretaria<br><small>dias úteis</small></span></div></div>
   <div class="passos">
     <div class="passo"><h3>Pré-inscrição</h3><p>Preencha o formulário nesta página. Não paga nada nesta fase.</p></div>
     <div class="passo"><h3>Contacto da escola</h3><p>A Secretaria liga ou envia mensagem para marcar o atendimento.</p></div>
-    <div class="passo"><h3>Documentos <span class="prov">provisório</span></h3><ul><li>Cédula ou certidão de nascimento</li><li>B.I. ou passaporte do encarregado</li><li>Fotografias tipo passe</li><li>Declaração de transferência (se vier de outra escola)</li></ul></div>
-    <div class="passo"><h3>Matrícula</h3><p>Assinatura do termo de matrícula e pagamento da matrícula e da mensalidade de julho.</p></div>
+    <div class="passo"><h3>Documentos</h3><ul><li>Um destes documentos da criança: cartão de vacinação, cédula pessoal, B.I. ou passaporte</li></ul></div>
+    <div class="passo"><h3>Matrícula</h3><p>Assinatura do termo de matrícula e pagamento da matrícula e da mensalidade.</p></div>
   </div>
 </div></section>
 
@@ -161,17 +166,20 @@ section,#priv{scroll-margin-top:76px}
 </div></section>
 
 <section id="faq" style="background:#fff"><div class="w">
-  <h2>Perguntas frequentes</h2><p class="sub">Respostas provisórias, a confirmar pela Direção.</p>
+  <h2>Perguntas frequentes</h2><p class="sub">Se a sua pergunta não estiver aqui, escreva em «Fale connosco»: há respostas automáticas e a Secretaria responde nos dias úteis.</p>
   <div class="faq">
     <details open><summary>Com que idade a criança pode entrar no Jardim?</summary><p>O Jardim tem três níveis (I, II e III). A Secretaria indica o nível certo pela data de nascimento.</p></details>
-    <details><summary>Qual é o horário?</summary><p>O Jardim funciona de manhã; o Ensino Básico tem turmas de manhã e de tarde, conforme a classe.</p></details>
-    <details><summary>Como se pagam as mensalidades?</summary><p>Na matrícula paga-se a matrícula e a mensalidade de julho; depois, o pagamento é por trimestre. Para valores, contacte a escola.</p></details>
+    <details><summary>Quando são as matrículas?</summary><p>Renovação (alunos que já estudam no CEL): a partir de 18 de maio de 2027. Alunos novos para 2027/2028: de 5 de julho a 17 de setembro de 2027. A pré-inscrição pode fazer-se já, nesta página.</p></details>
+    <details><summary>Que documentos são precisos?</summary><p>Basta um destes documentos da criança: cartão de vacinação, cédula pessoal, B.I. ou passaporte.</p></details>
+    <details><summary>Qual é o horário?</summary><p>A Secretaria atende nos dias úteis, das 8h30 às 14h00. O Jardim funciona de manhã; o Ensino Básico tem turmas de manhã e de tarde, conforme a classe.</p></details>
+    <details><summary>Como se pagam as mensalidades?</summary><p>Na matrícula paga-se a matrícula e a mensalidade; depois, o pagamento é por trimestre. Para valores, contacte a escola.</p></details>
+    <details><summary>E o uniforme e o cartão escolar?</summary><p>O uniforme serve para dois anos. O cartão escolar paga-se uma só vez e serve enquanto a criança for aluna do CEL. No PICEL, o cartão está incluído.</p></details>
     <details><summary>Os pais acompanham a vida escolar?</summary><p>Sim: reuniões de pais, avisos da Direção e a plataforma CEL Conecta.</p></details>
   </div>
 </div></section>
 
 <section id="fale" style="background:#fff"><div class="w">
-  <h2>Fale connosco</h2><p class="sub">Escreva a sua pergunta. A resposta do CEL aparece aqui, nesta página; se preferir, a escola pode também contactá-lo pelo WhatsApp.</p>
+  <h2>Fale connosco</h2><p class="sub">Escreva a sua pergunta. Recebe logo uma resposta automática e a resposta da Secretaria aparece aqui, nesta página; se for preciso, a escola contacta-o pelo WhatsApp.</p>
   <div id="conv" class="conv hide"></div>
   <form class="pre" id="ffale" novalidate>
     <label>O seu nome<input id="c_nome" required maxlength="120" autocomplete="name"></label>
@@ -190,7 +198,7 @@ section,#priv{scroll-margin-top:76px}
     <div class="cont">
       <a href="#fale">💬 <span><b>Fale connosco</b><br>Escreva aqui; o CEL responde nesta página</span></a>
       <a href="mailto:cel.vf.gb@gmail.com">✉️ <span><b>E-mail</b><br>cel.vf.gb@gmail.com</span></a>
-      <div>🕘 <span><b>Atendimento</b><br>Dias úteis · horário a indicar <span class="prov">provisório</span></span></div>
+      <div>🕘 <span><b>Atendimento</b><br>Dias úteis · 8h30 às 14h00</span></div>
       <a href="../verificar.html">🔎 <span><b>Verificar um documento do CEL</b><br>Código ou QR code</span></a>
     </div>
   </div>
@@ -203,6 +211,31 @@ section,#priv{scroll-margin-top:76px}
   <details id="priv" style="margin-top:10px"><summary style="cursor:pointer">Privacidade</summary><p style="margin:6px 0 0">Os dados da pré-inscrição e das mensagens servem só para o CEL responder e contactar a família. Só a Secretaria, a Direção e a Coordenação Geral os veem; não são partilhados nem publicados. Pode pedir que sejam apagados, pela mesma via.</p></details>
 </div></footer>
 <script>
+/* 1.48.1: respostas automáticas do «Fale connosco» — as mesmas na página pública e no Portal.
+   Cada tema tem palavras que o reconhecem e a resposta (tirada das perguntas frequentes confirmadas pela Direção). */
+const CEL_RA = {
+  temas: [
+    { k: 'datas', n: 'datas da matrícula', re: /matr[ií]cul|inscri[cç]|renova|quando|data|prazo|vaga|come[cç]/i,
+      t: 'Renovação das matrículas (alunos que já estudam no CEL): a partir de 18 de maio de 2027. Matrículas de alunos novos para 2027/2028: de 5 de julho a 17 de setembro de 2027. Pode já fazer a pré-inscrição nesta página.' },
+    { k: 'docs', n: 'documentos', re: /document|pap[eé]is|c[eé]dula|vacina|b\.?\s?i\b|bilhete|passaporte|certid|levar|trazer/i,
+      t: 'Documentos para a matrícula: basta um destes documentos da criança — cartão de vacinação, cédula pessoal, B.I. ou passaporte.' },
+    { k: 'hora', n: 'horário', re: /hor[aá]rio|que horas|\bhora|abre|fecha|atend|turno|manh[aã]|tarde/i,
+      t: 'A Secretaria atende nos dias úteis, das 8h30 às 14h00. O Jardim funciona de manhã; o Ensino Básico tem turmas de manhã e de tarde, conforme a classe.' },
+    { k: 'valor', n: 'valores', re: /pre[cç]o|valor|quanto (custa|[ée]|pag|fica)|custa|propina|mensalidade|\bpag[aoueá]|fcfa|dinheiro|desconto/i,
+      t: 'Os valores são dados pela Secretaria do CEL, que lhe vai responder aqui. Na matrícula paga-se a matrícula e a mensalidade; depois, o pagamento é por trimestre.' },
+    { k: 'idade', n: 'idade e níveis', re: /\bidade|quantos anos|creche|n[ií]vel|pequen|beb[eé]|classe/i,
+      t: 'O Jardim de Infância tem três níveis (I, II e III) e o Ensino Básico vai do 1.º ao 4.º ano. A Secretaria indica o nível ou a classe certa pela data de nascimento.' },
+    { k: 'plano', n: 'planos', re: /picel|pecel|plano|livro/i,
+      t: 'Há dois planos: PICEL (livros, cartão escolar e provas incluídos, com desconto para irmãos) e PECEL (mensalidade mais acessível, com livros, cartão e provas pagos à parte). Ambos se pagam por trimestre.' },
+    { k: 'unif', n: 'uniforme e cartão', re: /uniforme|farda|cart[aã]o escolar|cart[aã]o do aluno/i,
+      t: 'O uniforme serve para dois anos. O cartão escolar paga-se uma só vez e serve enquanto a criança for aluna do CEL; no PICEL está incluído.' }
+  ],
+  fim: 'A Secretaria do CEL também vê a sua mensagem e, se for preciso, responde aqui, nos dias úteis, das 8h30 às 14h00.',
+  geral: 'Obrigado pela sua mensagem. A Secretaria do CEL responde aqui, nos dias úteis, das 8h30 às 14h00.',
+  temasDe(txt) { return this.temas.filter(x => x.re.test(String(txt || ''))).slice(0, 3); },
+  resposta(txt) { const L = this.temasDe(txt); return L.length ? L.map(x => x.t).join('\n\n') + '\n\n' + this.fim : this.geral; }
+};
+
 const CFG={sb:'https://ebwjnennfmwnhwdfxbuy.supabase.co',anon:'sb_publishable_oLn3lkMEwu4sEOUTjRCLQA_4evc_ezB'};
 const $=i=>document.getElementById(i);
 const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -232,9 +265,9 @@ function linkConv(){return location.origin+location.pathname+'#c='+CV.id+'.'+CV.
 async function verConv(){if(!CV)return;const b=$('conv');try{const d=await rpc('portal_contacto_ver',{p_id:CV.id,p_cod:CV.cod});
   if(!d||!d.ok){guarda('cel_conv',null);CV=null;b.classList.add('hide');$('ffale').classList.remove('hide');return}
   const st=d.st==='whatsapp'?'<p class="sub" style="margin:0">O CEL continuou a conversa pelo WhatsApp.</p>':d.st==='fechado'?'<p class="sub" style="margin:0">Conversa fechada pelo CEL. Se escrever de novo, ela volta a abrir.</p>':'';
-  const ms=(d.msgs||[]).map(m=>'<div class="m'+(m.q==='e'?' e':'')+'"><small>'+(m.q==='e'?'CEL':esc(d.nome))+' · '+hora(m.em)+'</small>'+esc(m.t).replace(/\n/g,'<br>')+'</div>').join('');
+  const ms=(d.msgs||[]).map(m=>'<div class="m'+(m.q==='e'?' e':'')+'"><small>'+(m.q==='e'?'CEL':esc(d.nome))+' · '+hora(m.em)+'</small>'+esc(m.t).replace(/\n/g,'<br>')+'</div>'+(m.q==='v'?'<div class="m e a"><small>CEL · resposta automática</small>'+esc(CEL_RA.resposta(m.t)).replace(/\n/g,'<br>')+'</div>':'')).join('');
   const temR=(d.msgs||[]).some(m=>m.q==='e');
-  b.innerHTML='<b>A sua conversa com o CEL</b>'+st+'<div class="ms">'+ms+'</div>'+(temR?'':'<p class="sub" style="margin:0">Mensagem recebida. A resposta aparece aqui; volte a esta página mais tarde.</p>')+
+  b.innerHTML='<b>A sua conversa com o CEL</b>'+st+'<div class="ms">'+ms+'</div>'+(temR?'':'<p class="sub" style="margin:0">Mensagem recebida. A resposta da Secretaria aparece aqui; volte a esta página mais tarde.</p>')+
    '<label for="c_mais" style="font-weight:600;color:var(--navy)">Escrever mais</label><textarea id="c_mais" rows="2" maxlength="2000"></textarea>'+
    '<div class="row"><button class="btn p" type="button" id="c_mb">Enviar</button><button class="btn g" type="button" id="c_at">Atualizar</button><button class="btn g" type="button" id="c_lk">Copiar a ligação desta conversa</button><button class="btn g" type="button" id="c_nv">Nova conversa</button><span class="msg" id="c_mr" role="status"></span></div>'+
    '<p class="sub" style="margin:8px 0 0;font-size:13px">A conversa fica guardada neste aparelho. Para a abrir noutro, use a ligação da conversa (não a partilhe: quem a tiver pode ler a conversa).</p>';
