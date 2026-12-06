@@ -742,6 +742,27 @@
   @keyframes pulsar{50%{box-shadow:0 0 0 14px rgba(37,179,90,.25)}}
   .msg-chamada{display:block;font-weight:600;font-size:14.5px}
 </style>
+<style>
+  /* 1.51.0: perfil dos outros membros e foto ampliada protegida */
+  .av img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;pointer-events:none}
+  .pub-cab .av[data-av],.coment .av[data-av],.qm-linha .av[data-av],#chat-av-caixa .av[data-av],.conv .av-online .av[data-av],.fg-membro .av[data-av],#ve-av .av[data-av],#pf-foto .av[data-av]{cursor:pointer}
+  #folha-pessoa{z-index:66}
+  .ps-corpo{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding-bottom:18px}
+  .ps-foto{border:0;background:none;padding:0;margin:14px 0 6px;border-radius:50%;cursor:default}
+  .ps-foto.ps-tem-foto{cursor:zoom-in}
+  .ps-nome{font-weight:800;font-size:20px}
+  .ps-botoes{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+  .foto-grande{position:fixed;inset:0;z-index:9999;background:rgba(8,12,20,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+    -webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+  .foto-grande.oculto{display:none}
+  .fg-topo{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;color:#fff;font-size:16px}
+  .fg-topo button{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:50%;width:42px;height:42px;font-size:20px;cursor:pointer;flex-shrink:0}
+  #fg-tela{max-width:100%;border-radius:10px;-webkit-touch-callout:none}
+  .fg-nota{color:#aab3c2;font-size:13px;margin:0;padding:0 16px;text-align:center}
+  .est-partilha{display:flex;gap:10px;align-items:flex-start;text-align:left;font-weight:600;font-size:15px;margin-top:4px;cursor:pointer}
+  .est-partilha input{width:20px;height:20px;margin-top:1px;flex-shrink:0;accent-color:var(--verde)}
+  .est-partilha small{display:block;font-weight:400;font-size:13px;color:#5b6660;margin-top:2px}
+</style>
 </head>
 <body>
 <div id="app">
@@ -1451,6 +1472,30 @@
   </div>
 
   <!-- ======== CRIAR ESTADO ======== -->
+  <div id="folha-pessoa" class="folha oculto" role="dialog" aria-modal="true" aria-labelledby="ps-nome">
+    <div class="folha-caixa">
+      <div class="folha-cab">
+        <h2>Perfil</h2>
+        <button id="ps-fechar" class="icone" type="button" aria-label="Fechar">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3E4843" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="folha-corpo ps-corpo">
+        <button id="ps-foto" type="button" class="ps-foto" aria-label="Ver a foto em grande"></button>
+        <div id="ps-nome" class="ps-nome"></div>
+        <div id="ps-papel" class="pequeno"></div>
+        <div class="ps-botoes">
+          <button id="ps-estados" type="button" class="btn btn-claro oculto">Ver estados</button>
+          <button id="ps-msg" type="button" class="btn btn-verde oculto">Enviar mensagem</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="foto-grande" class="foto-grande oculto" role="dialog" aria-modal="true" aria-label="Foto de perfil">
+    <div class="fg-topo"><b id="fg-nome"></b><button id="fg-fechar" type="button" aria-label="Fechar">✕</button></div>
+    <canvas id="fg-tela"></canvas>
+    <p class="fg-nota">Só para ver: esta foto não pode ser guardada.</p>
+  </div>
   <div id="folha-estado" class="folha oculto" role="dialog" aria-modal="true" aria-labelledby="est-titulo">
     <div class="folha-caixa">
       <div class="folha-cab">
@@ -1471,6 +1516,7 @@
           <input id="est-legenda" class="campo" type="text" maxlength="300" autocapitalize="sentences" data-maiuscula>
         </div>
         <p class="pequeno" style="margin:0">⏱️ O estado desaparece sozinho ao fim de 24 horas. Só vê quem tem acesso ao mural.</p>
+        <label class="est-partilha"><input type="checkbox" id="est-partilhavel"> <span>Permitir que outros partilhem este estado<small>Nos estados deles e noutras apps, como o WhatsApp. Se não marcar, ninguém o pode partilhar.</small></span></label>
         <p id="est-erro" class="erro oculto" role="alert"></p>
         <button id="est-publicar" type="button" class="btn btn-verde">Publicar estado</button>
       </div>
@@ -1774,8 +1820,8 @@
   function mostrarErro(el, msg) { el.textContent = msg; el.classList.toggle('oculto', !msg); }
   function avatar(id, tam) {
     const c = perfis[id]?.foto_caminho, u = c ? urlDe(c) : '';
-    if (u) return `<div class="av" style="width:${tam}px;height:${tam}px;overflow:hidden;background:#E5E2D8"><img src="${esc(u)}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>`;
-    return `<div class="av" style="width:${tam}px;height:${tam}px;background:${cor(id)};font-size:${Math.round(tam / 3)}px">${esc(iniciais(perfis[id]?.nome))}</div>`;
+    if (u) return `<div class="av" data-av="${esc(id)}" style="width:${tam}px;height:${tam}px;overflow:hidden;background:#E5E2D8"><img src="${esc(u)}" alt="" loading="lazy" draggable="false" style="width:100%;height:100%;object-fit:cover"></div>`;
+    return `<div class="av" data-av="${esc(id)}" style="width:${tam}px;height:${tam}px;background:${cor(id)};font-size:${Math.round(tam / 3)}px">${esc(iniciais(perfis[id]?.nome))}</div>`;
   }
   let avisoTimer = null;
   function aviso(txt, ms = 3500) { const a = $('aviso'); a.textContent = txt; a.classList.remove('oculto'); clearTimeout(avisoTimer); avisoTimer = setTimeout(() => a.classList.add('oculto'), ms); }
@@ -2720,7 +2766,7 @@
   function abrirCriarEstado(tipo, ficheiro) {
     if (!navigator.onLine) { aviso('Precisa de internet para publicar um estado.'); return; }
     estNovo = { tipo, cor: estNovo.cor || 'azul', ficheiro: ficheiro || null };
-    $('est-texto').value = ''; $('est-legenda').value = '';
+    $('est-texto').value = ''; $('est-legenda').value = ''; $('est-partilhavel').checked = false;
     $('est-caixa-texto').classList.toggle('oculto', tipo !== 'texto');
     $('est-caixa-midia').classList.toggle('oculto', tipo === 'texto');
     $('est-cores').innerHTML = Object.keys(CORES_ESTADO).map((c) => `<button type="button" data-cor="${c}" aria-label="Cor ${c}" aria-pressed="${c === estNovo.cor}" style="background:${CORES_ESTADO[c]}"></button>`).join('');
@@ -2753,11 +2799,16 @@
     const btn = $('est-publicar'); btn.disabled = true; btn.textContent = 'A publicar…';
     try {
       const reg = { autor: eu.id, tipo: estNovo.tipo, texto, cor: estNovo.cor };
+      if ($('est-partilhavel').checked) reg.partilhavel = true;
       if (estNovo.ficheiro) {
         reg.anexo_caminho = await enviarParaStorage('estados/' + eu.id, estNovo.ficheiro, estNovo.ficheiro.name, estNovo.ficheiro.type);
         reg.anexo_mime = estNovo.ficheiro.type;
       }
-      const { error } = await sb.from('estados').insert(reg);
+      let { error } = await sb.from('estados').insert(reg);
+      if (error && reg.partilhavel && /partilhavel/.test(error.message || '')) {
+        delete reg.partilhavel; ({ error } = await sb.from('estados').insert(reg));
+        if (!error) setTimeout(() => aviso('Publicado, mas ainda sem a opção de partilha: falta correr a atualização 1.51.0 da base de dados.', 6000), 3600);
+      }
       if (error) { if (reg.anexo_caminho) sb.storage.from('anexos').remove([reg.anexo_caminho]); throw error; }
       fecharCriarEstado(); aviso('Estado publicado. Fica visível durante 24 horas.');
       await carregarEstados();
@@ -2799,7 +2850,8 @@
     $('ve-reacoes').classList.toggle('oculto', meu || eu.papel === 'externo');
     if (!meu) desenharReacoesEstado(e);
     $('ve-partilha-form').classList.add('oculto');
-    $('ve-partilhar').classList.remove('oculto');
+    // o estado de outra pessoa só se partilha (nos estados ou noutra app) quando o autor o permitiu; os seus, sempre
+    $('ve-partilhar').classList.toggle('oculto', !((e.autor_original || e.autor) === eu.id || e.partilhavel === true));
     $('ve-partilhar').dataset.meu = meu ? '1' : '';
     const url = urlDe(e.anexo_caminho);
     const m = $('ve-midia');
@@ -5350,6 +5402,74 @@
   // =====================================================================
   //  FOTO DE PERFIL
   // =====================================================================
+  // ---------- 1.51.0: perfil de outro membro, foto ampliada protegida (com o nome de quem vê) ----------
+  let pessoaAberta = null;
+  function podeConversarCom(p) {
+    return !!p && p.id !== eu.id && eu.ativo !== false && (eu.papel === 'externo' ? p.papel === 'direcao' : (p.papel !== 'externo' || eu.papel === 'direcao'));
+  }
+  function temEstados(id) { try { return autoresEstados().some((x) => x.autor === id && x.itens.length); } catch (e) { return false; } }
+  function abrirPessoa(id) {
+    const p = perfis[id]; if (!p) return;
+    if (id === eu.id) { abrirPerfil(); return; }
+    pessoaAberta = id;
+    $('ps-foto').innerHTML = avatar(id, 120);
+    $('ps-foto').classList.toggle('ps-tem-foto', !!p.foto_caminho);
+    $('ps-nome').textContent = p.nome || 'Membro';
+    $('ps-papel').textContent = PAPEIS[p.papel] || '';
+    $('ps-estados').classList.toggle('oculto', !temEstados(id));
+    $('ps-msg').classList.toggle('oculto', !podeConversarCom(p));
+    $('folha-pessoa').classList.remove('oculto');
+  }
+  function fecharPessoa() { $('folha-pessoa').classList.add('oculto'); pessoaAberta = null; }
+  $('ps-fechar').addEventListener('click', fecharPessoa);
+  $('folha-pessoa').addEventListener('click', (e) => { if (e.target === $('folha-pessoa')) fecharPessoa(); });
+  $('ps-msg').addEventListener('click', () => { const id = pessoaAberta; fecharPessoa(); if (id) abrirChat(id); });
+  $('ps-estados').addEventListener('click', () => { const id = pessoaAberta; fecharPessoa(); if (id) abrirVisorEstado(id); });
+  $('ps-foto').addEventListener('click', () => { if (pessoaAberta) abrirFotoGrande(pessoaAberta); });
+
+  // foto em ecrã inteiro: desenhada numa tela (sem «Guardar imagem»), com o nome de quem vê e a data por cima
+  function abrirFotoGrande(id) {
+    const c = perfis[id]?.foto_caminho, u = c ? urlDe(c) : ''; if (!u) return;
+    const fg = $('foto-grande'), cv = $('fg-tela'), ctx = cv.getContext('2d');
+    $('fg-nome').textContent = perfis[id]?.nome || '';
+    fg.classList.remove('oculto');
+    const img = new Image();
+    img.onload = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2), W = Math.min(window.innerWidth, 900), H = Math.min(window.innerHeight - 120, 900);
+      const k = Math.min(W / img.naturalWidth, H / img.naturalHeight), w = Math.round(img.naturalWidth * k), h = Math.round(img.naturalHeight * k);
+      cv.width = w * dpr; cv.height = h * dpr; cv.style.width = w + 'px'; cv.style.height = h + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.drawImage(img, 0, 0, w, h);
+      const d = new Date(), z = (n) => String(n).padStart(2, '0');
+      const marca = (eu.nome || '') + ' · ' + z(d.getDate()) + '/' + z(d.getMonth() + 1) + '/' + d.getFullYear() + ' ' + z(d.getHours()) + ':' + z(d.getMinutes());
+      ctx.save(); ctx.translate(w / 2, h / 2); ctx.rotate(-Math.PI / 6);
+      ctx.font = '600 ' + Math.max(12, Math.round(w / 26)) + 'px system-ui, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(255,255,255,.28)'; ctx.strokeStyle = 'rgba(0,0,0,.18)'; ctx.lineWidth = 1;
+      const passo = Math.max(60, Math.round(h / 4.5));
+      for (let y = -h; y <= h; y += passo) for (let x = -w; x <= w; x += ctx.measureText(marca).width + 60) { ctx.strokeText(marca, x, y); ctx.fillText(marca, x, y); }
+      ctx.restore();
+    };
+    img.onerror = () => { ctx.clearRect(0, 0, cv.width, cv.height); aviso('A foto não está disponível sem internet.'); fecharFotoGrande(); };
+    img.src = u;
+  }
+  function fecharFotoGrande() { $('foto-grande').classList.add('oculto'); const cv = $('fg-tela'); cv.getContext('2d').clearRect(0, 0, cv.width, cv.height); }
+  $('fg-fechar').addEventListener('click', fecharFotoGrande);
+  $('foto-grande').addEventListener('click', (e) => { if (e.target === $('foto-grande')) fecharFotoGrande(); });
+  // sem menu de contexto nem arrastar nas fotos de perfil (o toque longo não oferece «Guardar imagem»)
+  document.addEventListener('contextmenu', (e) => { if (e.target.closest('.av, #foto-grande')) e.preventDefault(); }, true);
+  document.addEventListener('dragstart', (e) => { if (e.target.closest('.av, #foto-grande')) e.preventDefault(); }, true);
+  // tocar na foto de alguém abre o seu perfil (nas publicações, comentários, listas, conversa privada, membros do grupo e estados)
+  const SITIOS_PERFIL = '.pub-cab, .coment, .qm-linha, #chat-av-caixa, .conv[data-pessoa] .av-online, .fg-membro, #ve-av, #pf-foto';
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('.av[data-av]'); if (!a || !a.closest(SITIOS_PERFIL) || a.closest('#ps-foto')) return;
+    const id = a.dataset.av; if (!perfis[id]) return;
+    e.preventDefault(); e.stopPropagation();
+    if (a.closest('#pf-foto')) { abrirFotoGrande(id); return; }
+    if (a.closest('#ve-av')) fecharVisorEstado();
+    abrirPessoa(id);
+  }, true);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (!$('foto-grande').classList.contains('oculto')) fecharFotoGrande(); else if (pessoaAberta) fecharPessoa(); } });
+  window.__CEL_CONECTA_T = Object.assign(window.__CEL_CONECTA_T || {}, { abrirPessoa, abrirFotoGrande });
+
   function atualizarBtnPerfil() {
     if (!eu) return;
     $('btn-perfil').innerHTML = avatar(eu.id, 36);
