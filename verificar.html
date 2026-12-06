@@ -16,6 +16,8 @@ button{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:0 1
 dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:14.5px}dt{color:#5a6577}dd{margin:0;font-weight:600}
 .pe{margin-top:16px;font-size:12.5px;color:#6b7586;text-align:center}.tag{display:inline-block;background:#eef1f6;border-radius:6px;padding:1px 7px;font-size:12px;color:#44506a;margin-left:6px;font-weight:600}
 .res .info{color:inherit}.oc{display:none}
+.lb{display:block;font-size:14px;color:#44506a;margin:12px 0 4px;font-weight:600}.tx{width:100%;font:16px system-ui;letter-spacing:0;text-transform:none;padding:10px;border:1px solid #c8cfdb;border-radius:10px}
+.ck{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin-top:12px}.ck input{flex:none;width:18px;height:18px;margin-top:2px;padding:0}
 </style></head><body><div class="w">
 <div class="hd"><img src="icons/emblema.jpg" alt=""><div><b>Centro Educativo Líder – Visão do Futuro</b><span>Verificação de documentos e cartões</span></div></div>
 <form class="card" id="f"><h1>Verificar um documento ou cartão do CEL</h1><div class="info">Escreva o código impresso no documento ou no cartão escolar, ou leia o QR code com a câmara do telemóvel.</div>
@@ -23,6 +25,21 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:1
 <div id="r" aria-live="polite"></div>
 <div class="pe">Esta página mostra só o necessário para confirmar o documento.<br>Não mostra dados pessoais. · Portal CEL · Bissau</div></div>
 <script>
+function achado(o){return '<form class="card" id="ach"><h1>Encontrei este cartão</h1><div class="info">Escreva o seu nome e telefone. A Secretaria do CEL recebe a mensagem e avisa a família da criança. Os contactos da família não são mostrados aqui.</div>'+
+  '<label class="lb" for="ach_n">O seu nome</label><input class="tx" id="ach_n" maxlength="120" autocomplete="name">'+
+  '<label class="lb" for="ach_t">O seu telefone (WhatsApp)</label><input class="tx" id="ach_t" maxlength="16" inputmode="tel" autocomplete="tel">'+
+  '<label class="lb" for="ach_m">Onde encontrou o cartão? (opcional)</label><textarea class="tx" id="ach_m" rows="3" maxlength="800"></textarea>'+
+  '<input id="ach_s" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">'+
+  '<label class="ck"><input type="checkbox" id="ach_a"> Aceito ser contactado pelo CEL por este número.</label>'+
+  '<div class="row"><button style="flex:1;padding:12px">Avisar a escola</button></div><div class="info" id="ach_r" aria-live="polite"></div></form>'}
+function ligaAchado(o){const f=document.getElementById('ach');if(!f)return;f.onsubmit=async e=>{e.preventDefault();const r=document.getElementById('ach_r'),b=f.querySelector('button');
+  const cod=document.getElementById('c').value.trim().toUpperCase(),extra=document.getElementById('ach_m').value.trim();
+  const p={nome:document.getElementById('ach_n').value.trim(),tel:document.getElementById('ach_t').value.trim(),site:document.getElementById('ach_s').value,aceita:document.getElementById('ach_a').checked,
+    msg:'Encontrei o cartão escolar '+cod+' (aluno(a) '+(o.pessoa||'')+').'+(extra?'\n'+extra:'')};
+  b.disabled=true;r.textContent='A enviar…';
+  try{const x=await fetch(CFG.sb+'/rest/v1/rpc/portal_contacto_novo',{method:'POST',headers:{apikey:CFG.anon,'Content-Type':'application/json'},body:JSON.stringify({p})});const d=await x.json().catch(()=>null);
+    if(!x.ok)throw new Error(d&&d.message||'Não foi possível enviar.');f.innerHTML='<h1>Obrigado!</h1><div class="info">A Secretaria do CEL recebeu a sua mensagem e vai avisar a família. Se for preciso, contactamos o seu número.</div>'}
+  catch(err){r.textContent=err.message||'Não foi possível enviar. Tente de novo.';b.disabled=false}}}
 const CFG={sb:'https://ebwjnennfmwnhwdfxbuy.supabase.co',anon:'sb_publishable_oLn3lkMEwu4sEOUTjRCLQA_4evc_ezB'};
 const $=i=>document.getElementById(i),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
@@ -33,7 +50,9 @@ function mostra(o){const r=$('r');
   if(o.tipo==='crt'){const C={valido:['ok','Cartão escolar válido','Válido: o aluno está matriculado no CEL'],substituido:['av','Cartão substituído','Já não vale: foi emitido um cartão mais recente (por exemplo, por perda)'],
       sem_matricula:['av','Cartão sem validade','O aluno não está matriculado no ano letivo atual']}[o.estado]||['av','Cartão escolar',o.estado||''];
     let eq='';try{if(localStorage.getItem('portal-sessao'))eq='<div class="row"><a href="gestao.html?crt='+encodeURIComponent($('c').value.trim())+'" style="flex:1;text-align:center;background:var(--navy);color:#fff;border-radius:10px;padding:11px;text-decoration:none;font-weight:600">Ver a ficha no Portal (equipa do CEL)</a></div>'}catch(x){}
-    r.innerHTML='<div class="res '+C[0]+'"><h2><span class="ic">'+(C[0]==='ok'?'✓':'!')+'</span>'+esc(C[1])+'</h2><dl><dt>Documento</dt><dd>'+esc(o.doc)+'</dd><dt>Aluno(a)</dt><dd>'+esc(o.pessoa)+'</dd><dt>Número</dt><dd>'+esc(o.assunto)+'</dd><dt>Emitido em</dt><dd>'+esc(dm(o.data))+'</dd><dt>Estado</dt><dd>'+esc(C[2])+'</dd></dl>'+eq+'</div>';return}
+    r.innerHTML='<div class="res '+C[0]+'"><h2><span class="ic">'+(C[0]==='ok'?'✓':'!')+'</span>'+esc(C[1])+'</h2><dl><dt>Documento</dt><dd>'+esc(o.doc)+'</dd><dt>Aluno(a)</dt><dd>'+esc(o.pessoa)+'</dd><dt>Emitido em</dt><dd>'+esc(dm(o.data))+'</dd><dt>Estado</dt><dd>'+esc(C[2])+'</dd></dl>'+eq+'</div>'+achado(o);ligaAchado(o);return}
+  /* 1.52.3: «Encontrei este cartão» — a mensagem vai para a Secretaria (Fale connosco), que contacta a família;
+     o telefone do encarregado nunca aparece nesta página */
   const E={vigor:['ok','Documento autêntico','Em vigor'+(o.ate?' até '+dm(o.ate):'')],valido:['ok','Documento autêntico','Válido'],cumprido:['ok','Documento autêntico','Válido'],
     terminado:['av','Documento autêntico, mas já não está em vigor','Terminado'+((o.quando||o.ate)?' em '+dm(o.quando||o.ate):'')],revogado:['av','Documento autêntico, mas já não está em vigor','Revogado'+(o.quando?' em '+dm(o.quando):'')],
     cessado:['av','Documento autêntico, mas já não está em vigor','Cessado'+(o.quando?' em '+dm(o.quando):'')],pendente:['av','Documento autêntico, mas ainda não produz efeitos','À espera da autorização da Entidade Proprietária'],
