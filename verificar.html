@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Verificar documento · CEL</title>
+<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Verificar documento ou cartão · CEL</title>
 <style>
 :root{--navy:#14284b;--gold:#e3a823;--bg:#f5f6f8;--bd:#dfe3ea;--ok:#0f5c38;--okb:#e7f4ec;--mau:#a51c2d;--maub:#fbe9eb;--av:#7a5a00;--avb:#fdf4dc}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1d2533}
@@ -17,9 +17,9 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:1
 .pe{margin-top:16px;font-size:12.5px;color:#6b7586;text-align:center}.tag{display:inline-block;background:#eef1f6;border-radius:6px;padding:1px 7px;font-size:12px;color:#44506a;margin-left:6px;font-weight:600}
 .res .info{color:inherit}.oc{display:none}
 </style></head><body><div class="w">
-<div class="hd"><img src="icons/emblema.jpg" alt=""><div><b>Centro Educativo Líder – Visão do Futuro</b><span>Verificação de documentos</span></div></div>
-<form class="card" id="f"><h1>Verificar um documento do CEL</h1><div class="info">Escreva o código impresso no documento ou leia o QR code com a câmara do telemóvel.</div>
-<div class="row"><input id="c" aria-label="Código de verificação" placeholder="DSP-AB12-CD34" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>Verificar</button></div></form>
+<div class="hd"><img src="icons/emblema.jpg" alt=""><div><b>Centro Educativo Líder – Visão do Futuro</b><span>Verificação de documentos e cartões</span></div></div>
+<form class="card" id="f"><h1>Verificar um documento ou cartão do CEL</h1><div class="info">Escreva o código impresso no documento ou no cartão escolar, ou leia o QR code com a câmara do telemóvel.</div>
+<div class="row"><input id="c" aria-label="Código de verificação" placeholder="CRT-AB12-CD34" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>Verificar</button></div></form>
 <div id="r" aria-live="polite"></div>
 <div class="pe">Esta página mostra só o necessário para confirmar o documento.<br>Não mostra dados pessoais. · Portal CEL · Bissau</div></div>
 <script>
@@ -30,6 +30,10 @@ const dm=t=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(t||'');return m?(+m[3])+' d
 function linhas(o,est){return '<dl><dt>Documento</dt><dd>'+esc(o.doc)+'</dd><dt>Assunto</dt><dd>'+esc(o.assunto)+'</dd><dt>Data</dt><dd>'+esc(dm(o.data))+'</dd><dt>Estado</dt><dd>'+esc(est)+'</dd>'+(o.pessoa?'<dt>Pessoa</dt><dd>'+esc(o.pessoa)+(o.cargo?' · '+esc(o.cargo):'')+'</dd>':'')+(o.emissor?'<dt>Emitido por</dt><dd>'+esc(o.emissor)+'</dd>':'')+'</dl>'}
 function mostra(o){const r=$('r');
   if(!o||!o.ok){r.innerHTML='<div class="res mau"><h2><span class="ic">✕</span>Código não encontrado</h2><div class="info">Confirme as letras e os números. Se o código estiver certo, este documento não foi emitido pelo Portal do CEL ou foi alterado.<br><br>Em caso de dúvida, contacte a escola: <b>cel.vf.gb@gmail.com</b></div></div>';return}
+  if(o.tipo==='crt'){const C={valido:['ok','Cartão escolar válido','Válido: o aluno está matriculado no CEL'],substituido:['av','Cartão substituído','Já não vale: foi emitido um cartão mais recente (por exemplo, por perda)'],
+      sem_matricula:['av','Cartão sem validade','O aluno não está matriculado no ano letivo atual']}[o.estado]||['av','Cartão escolar',o.estado||''];
+    let eq='';try{if(localStorage.getItem('portal-sessao'))eq='<div class="row"><a href="gestao.html?crt='+encodeURIComponent($('c').value.trim())+'" style="flex:1;text-align:center;background:var(--navy);color:#fff;border-radius:10px;padding:11px;text-decoration:none;font-weight:600">Ver a ficha no Portal (equipa do CEL)</a></div>'}catch(x){}
+    r.innerHTML='<div class="res '+C[0]+'"><h2><span class="ic">'+(C[0]==='ok'?'✓':'!')+'</span>'+esc(C[1])+'</h2><dl><dt>Documento</dt><dd>'+esc(o.doc)+'</dd><dt>Aluno(a)</dt><dd>'+esc(o.pessoa)+'</dd><dt>Número</dt><dd>'+esc(o.assunto)+'</dd><dt>Emitido em</dt><dd>'+esc(dm(o.data))+'</dd><dt>Estado</dt><dd>'+esc(C[2])+'</dd></dl>'+eq+'</div>';return}
   const E={vigor:['ok','Documento autêntico','Em vigor'+(o.ate?' até '+dm(o.ate):'')],valido:['ok','Documento autêntico','Válido'],cumprido:['ok','Documento autêntico','Válido'],
     terminado:['av','Documento autêntico, mas já não está em vigor','Terminado'+((o.quando||o.ate)?' em '+dm(o.quando||o.ate):'')],revogado:['av','Documento autêntico, mas já não está em vigor','Revogado'+(o.quando?' em '+dm(o.quando):'')],
     cessado:['av','Documento autêntico, mas já não está em vigor','Cessado'+(o.quando?' em '+dm(o.quando):'')],pendente:['av','Documento autêntico, mas ainda não produz efeitos','À espera da autorização da Entidade Proprietária'],

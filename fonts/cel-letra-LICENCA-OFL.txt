@@ -111,3 +111,8 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER
 DEALINGS IN THE FONT SOFTWARE.
 .
+
+cel-letra-cartao-700.woff e cel-letra-cartao-500.woff (cartões escolares, 1.52.0): versões modificadas (subconjuntos,
+  com outro nome) de Poppins Bold e Poppins Medium.
+  Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins).
+  Licença: SIL Open Font License, versão 1.1 (o texto completo está acima neste ficheiro).

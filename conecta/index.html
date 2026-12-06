@@ -3063,7 +3063,7 @@
       }
       for (const k of await c.keys()) await c.delete(k);
       if (!ficheiros.length && !info.texto) return;
-      recebido = { ficheiros, texto: info.texto || '' };
+      recebido = { ficheiros, texto: info.texto || '', procurar: String(info.procurar || '').slice(0, 80) };
       abrirEscolhaPartilha();
     } catch (e) { console.warn('Partilha recebida:', e); }
   }
@@ -3071,7 +3071,7 @@
     const r = recebido;
     $('pt-previa').innerHTML = r.ficheiros.map((f) => `<span class="pt-f">${f.type.startsWith('image/') ? `<img src="${URL.createObjectURL(f)}" alt="">` : esc(f.type.startsWith('video/') ? '🎬 Vídeo' : extensao(f.name))}</span>`).join('')
       + (r.texto ? `<span class="pt-t">${esc(r.texto)}</span>` : '');
-    $('pt-procurar').value = '';
+    $('pt-procurar').value = r.procurar || '';
     desenharDestinosPartilha();
     $('folha-partilha').classList.remove('oculto');
   }
