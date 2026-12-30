@@ -1051,6 +1051,7 @@
             <option value="aluno">Aluno(a)</option>
             <option value="encarregado">Encarregado(a) de educação</option>
             <option value="professor">Professor(a)</option>
+            <option value="funcionario">Pessoal não docente</option>
             <option value="direcao">Direção</option>
             <option value="externo">Colaborador externo</option>
           </select>
@@ -1118,6 +1119,7 @@
             <option value="aluno">Aluno(a)</option>
             <option value="encarregado">Encarregado(a) de educação</option>
             <option value="professor">Professor(a)</option>
+            <option value="funcionario">Pessoal não docente</option>
             <option value="direcao">Direção</option>
             <option value="externo">Colaborador externo</option>
           </select>
@@ -1750,7 +1752,7 @@
 (function () {
   'use strict';
   const $ = (id) => document.getElementById(id);
-  const PAPEIS = { aluno: 'Aluno(a)', encarregado: 'Encarregado(a)', professor: 'Professor(a)', direcao: 'Direção', externo: 'Colaborador externo' };
+  const PAPEIS = { aluno: 'Aluno(a)', encarregado: 'Encarregado(a)', professor: 'Professor(a)', funcionario: 'Pessoal não docente', direcao: 'Direção', externo: 'Colaborador externo' };
   const CORES = ['#1F6B4F', '#8A4B9A', '#B5542A', '#2D5FA0', '#7A5A10', '#A3324F', '#3F6E2A', '#5B4BB0'];
   const REACOES = ['👍', '❤️', '😂', '😮', '😢', '🙏'];             // iguais às da base de dados
   const EMOJIS = ['😀','😂','🤣','😊','🙂','😍','🥰','😘','😉','😎','🤩','🤔','😅','😴','😢','😭','😮','😡',
@@ -5490,6 +5492,7 @@
   const PAPEL_ANIV = { aluno: ['aluno', 'aluna', 'alunos', 'alunas'], professor: ['professor', 'professora', 'professores', 'professoras'],
     direcao: ['membro da direção', 'membro da direção', 'membros da direção', 'membros da direção'],
     encarregado: ['encarregado de educação', 'encarregada de educação', 'encarregados de educação', 'encarregadas de educação'],
+    funcionario: ['funcionário', 'funcionária', 'funcionários', 'funcionárias'],
     externo: ['colaborador', 'colaboradora', 'colaboradores', 'colaboradoras'] };
   function textoAniversario(lista) {
     const fim = '\n\n_Direção do CEL – Visão do Futuro_';
